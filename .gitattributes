@@ -1,0 +1,11 @@
+# Treat Flutter platform scaffolding as vendored so GitHub detects Dart as the primary language
+android/** linguist-vendored
+ios/** linguist-vendored
+linux/** linguist-vendored
+macos/** linguist-vendored
+web/** linguist-vendored
+windows/** linguist-vendored
+
+# Mark generated Dart files
+**/*.freezed.dart linguist-generated=true
+**/*.g.dart linguist-generated=true
