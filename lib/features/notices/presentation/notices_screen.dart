@@ -244,15 +244,18 @@ class _HeroBanner extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: dark
-              ? [const Color(0xFF0E4A5C), const Color(0xFF09313E)]
+              ? [const Color(0xFF0E5369), const Color(0xFF092E3B)]
               : [colors.primary, colors.secondary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(AppSpace.radius),
+        border: dark
+            ? Border.all(color: colors.primary.withValues(alpha: 0.28))
+            : null,
         boxShadow: [
           BoxShadow(
-            color: colors.primary.withValues(alpha: dark ? 0.22 : 0.24),
+            color: colors.primary.withValues(alpha: dark ? 0.14 : 0.24),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -318,13 +321,20 @@ class _HeroBanner extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: dark
+                      ? Colors.white.withValues(alpha: 0.14)
+                      : Colors.white,
                   borderRadius: BorderRadius.circular(14),
+                  border: dark
+                      ? Border.all(color: Colors.white.withValues(alpha: 0.22))
+                      : null,
                 ),
                 child: Text(
                   countText,
                   style: theme.textTheme.titleLarge?.copyWith(
-                    color: const Color(0xFF087E9A),
+                    color: dark
+                        ? const Color(0xFFA5F3FC)
+                        : const Color(0xFF087E9A),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
