@@ -97,8 +97,11 @@ class NoticeController extends _$NoticeController {
       state = state.copyWith(clearExpanded: true);
       return;
     }
+    // Read the current state rather than trusting a stale card callback.
+    final current = state.notices.where((item) => item.id == notice.id);
+    if (current.isEmpty) return;
     state = state.copyWith(expandedId: notice.id);
-    if (!notice.isRead) await _save(SaveAction.single(notice.id));
+    if (!current.first.isRead) await _save(SaveAction.single(notice.id));
   }
 
   Future<void> markAll() => _save(const SaveAction.all());
