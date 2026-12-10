@@ -1,12 +1,11 @@
+import 'package:assesment/core/app_theme.dart';
+import 'package:assesment/features/notices/domain/notice.dart';
+import 'package:assesment/features/notices/domain/providers.dart';
+import 'package:assesment/features/notices/presentation/notice_controller.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../../core/app_theme.dart';
-import '../domain/notice.dart';
-import '../domain/providers.dart';
-import 'notice_controller.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key, required this.onThemeChanged});

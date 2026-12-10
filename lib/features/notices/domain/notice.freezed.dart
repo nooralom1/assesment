@@ -1,21 +1,12 @@
-// coverage:ignore-file
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
-// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+// ignore_for_file: avoid_init_to_null, use_super_parameters, no_leading_underscores_for_local_identifiers
 
 part of 'notice.dart';
 
-// **************************************************************************
-// FreezedGenerator
-// **************************************************************************
-
 T _$identity<T>(T value) => value;
-
 final _privateConstructorUsedError = UnsupportedError(
   'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
 );
 
-/// @nodoc
 mixin _$Notice {
   String get id => throw _privateConstructorUsedError;
   String get category => throw _privateConstructorUsedError;
@@ -25,14 +16,10 @@ mixin _$Notice {
   String get bodyBn => throw _privateConstructorUsedError;
   String get publishedAt => throw _privateConstructorUsedError;
   bool get isRead => throw _privateConstructorUsedError;
-
-  /// Create a copy of Notice
-  /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   $NoticeCopyWith<Notice> get copyWith => throw _privateConstructorUsedError;
 }
 
-/// @nodoc
 abstract class $NoticeCopyWith<$Res> {
   factory $NoticeCopyWith(Notice value, $Res Function(Notice) then) =
       _$NoticeCopyWithImpl<$Res, Notice>;
@@ -49,18 +36,11 @@ abstract class $NoticeCopyWith<$Res> {
   });
 }
 
-/// @nodoc
 class _$NoticeCopyWithImpl<$Res, $Val extends Notice>
     implements $NoticeCopyWith<$Res> {
   _$NoticeCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
   final $Val _value;
-  // ignore: unused_field
   final $Res Function($Val) _then;
-
-  /// Create a copy of Notice
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -75,45 +55,22 @@ class _$NoticeCopyWithImpl<$Res, $Val extends Notice>
   }) {
     return _then(
       _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            category: null == category
-                ? _value.category
-                : category // ignore: cast_nullable_to_non_nullable
-                      as String,
-            titleEn: null == titleEn
-                ? _value.titleEn
-                : titleEn // ignore: cast_nullable_to_non_nullable
-                      as String,
-            titleBn: null == titleBn
-                ? _value.titleBn
-                : titleBn // ignore: cast_nullable_to_non_nullable
-                      as String,
-            bodyEn: null == bodyEn
-                ? _value.bodyEn
-                : bodyEn // ignore: cast_nullable_to_non_nullable
-                      as String,
-            bodyBn: null == bodyBn
-                ? _value.bodyBn
-                : bodyBn // ignore: cast_nullable_to_non_nullable
-                      as String,
+            id: null == id ? _value.id : id as String,
+            category: null == category ? _value.category : category as String,
+            titleEn: null == titleEn ? _value.titleEn : titleEn as String,
+            titleBn: null == titleBn ? _value.titleBn : titleBn as String,
+            bodyEn: null == bodyEn ? _value.bodyEn : bodyEn as String,
+            bodyBn: null == bodyBn ? _value.bodyBn : bodyBn as String,
             publishedAt: null == publishedAt
                 ? _value.publishedAt
-                : publishedAt // ignore: cast_nullable_to_non_nullable
-                      as String,
-            isRead: null == isRead
-                ? _value.isRead
-                : isRead // ignore: cast_nullable_to_non_nullable
-                      as bool,
+                : publishedAt as String,
+            isRead: null == isRead ? _value.isRead : isRead as bool,
           )
           as $Val,
     );
   }
 }
 
-/// @nodoc
 abstract class _$$NoticeImplCopyWith<$Res> implements $NoticeCopyWith<$Res> {
   factory _$$NoticeImplCopyWith(
     _$NoticeImpl value,
@@ -133,7 +90,6 @@ abstract class _$$NoticeImplCopyWith<$Res> implements $NoticeCopyWith<$Res> {
   });
 }
 
-/// @nodoc
 class __$$NoticeImplCopyWithImpl<$Res>
     extends _$NoticeCopyWithImpl<$Res, _$NoticeImpl>
     implements _$$NoticeImplCopyWith<$Res> {
@@ -142,8 +98,6 @@ class __$$NoticeImplCopyWithImpl<$Res>
     $Res Function(_$NoticeImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of Notice
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -158,44 +112,20 @@ class __$$NoticeImplCopyWithImpl<$Res>
   }) {
     return _then(
       _$NoticeImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        category: null == category
-            ? _value.category
-            : category // ignore: cast_nullable_to_non_nullable
-                  as String,
-        titleEn: null == titleEn
-            ? _value.titleEn
-            : titleEn // ignore: cast_nullable_to_non_nullable
-                  as String,
-        titleBn: null == titleBn
-            ? _value.titleBn
-            : titleBn // ignore: cast_nullable_to_non_nullable
-                  as String,
-        bodyEn: null == bodyEn
-            ? _value.bodyEn
-            : bodyEn // ignore: cast_nullable_to_non_nullable
-                  as String,
-        bodyBn: null == bodyBn
-            ? _value.bodyBn
-            : bodyBn // ignore: cast_nullable_to_non_nullable
-                  as String,
+        id: null == id ? _value.id : id as String,
+        category: null == category ? _value.category : category as String,
+        titleEn: null == titleEn ? _value.titleEn : titleEn as String,
+        titleBn: null == titleBn ? _value.titleBn : titleBn as String,
+        bodyEn: null == bodyEn ? _value.bodyEn : bodyEn as String,
+        bodyBn: null == bodyBn ? _value.bodyBn : bodyBn as String,
         publishedAt: null == publishedAt
             ? _value.publishedAt
-            : publishedAt // ignore: cast_nullable_to_non_nullable
-                  as String,
-        isRead: null == isRead
-            ? _value.isRead
-            : isRead // ignore: cast_nullable_to_non_nullable
-                  as bool,
+            : publishedAt as String,
+        isRead: null == isRead ? _value.isRead : isRead as bool,
       ),
     );
   }
 }
-
-/// @nodoc
 
 class _$NoticeImpl implements _Notice {
   const _$NoticeImpl({
@@ -261,8 +191,6 @@ class _$NoticeImpl implements _Notice {
     isRead,
   );
 
-  /// Create a copy of Notice
-  /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
@@ -299,8 +227,6 @@ abstract class _Notice implements Notice {
   @override
   bool get isRead;
 
-  /// Create a copy of Notice
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$NoticeImplCopyWith<_$NoticeImpl> get copyWith =>

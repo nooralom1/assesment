@@ -1,7 +1,6 @@
+import 'package:assesment/features/notices/domain/notice.dart';
+import 'package:assesment/features/notices/domain/notice_repository.dart';
 import 'package:dio/dio.dart';
-
-import '../domain/notice.dart';
-import '../domain/notice_repository.dart';
 
 class DioNoticeRepository implements NoticeRepository {
   DioNoticeRepository(this._dio);

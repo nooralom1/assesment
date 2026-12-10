@@ -1,12 +1,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:assesment/features/notices/domain/notice_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../domain/notice_repository.dart';
-
-/// Local, deterministic HTTP simulation; no request leaves the device.
 class MockNoticeApi implements HttpClientAdapter, NoticeDebug {
   MockNoticeApi({
     required this.loadJson,
@@ -35,7 +33,6 @@ class MockNoticeApi implements HttpClientAdapter, NoticeDebug {
   void failNextSave() => _failSave = true;
   @override
   void setEmpty(bool value) => _empty = value;
-
   Future<List<Map<String, dynamic>>> _load() async {
     if (_notices != null) return _notices!;
     final data = jsonDecode(await loadJson()) as Map<String, dynamic>;
@@ -102,7 +99,6 @@ class MockNoticeApi implements HttpClientAdapter, NoticeDebug {
         .where((n) => n['is_read'] == true || changed.contains(n))
         .map((n) => n['id'] as String)
         .toList();
-    // Persist first; a failed write does not mutate the mock server state.
     if (!await preferences.setStringList(storageKey, readIds)) {
       return _response(500, {});
     }

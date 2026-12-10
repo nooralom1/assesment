@@ -1,7 +1,6 @@
+import 'package:assesment/features/notices/domain/notice.dart';
+import 'package:assesment/features/notices/domain/providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-import '../domain/notice.dart';
-import '../domain/providers.dart';
 
 part 'notice_controller.g.dart';
 
@@ -23,7 +22,6 @@ class NoticeViewState {
   final NoticeFilter filter;
   final String? expandedId;
   final SaveAction? failedSave;
-
   int get unreadCount => notices.where((n) => !n.isRead).length;
   List<Notice> get visible => notices
       .where(
@@ -34,7 +32,6 @@ class NoticeViewState {
         },
       )
       .toList();
-
   NoticeViewState copyWith({
     List<Notice>? notices,
     bool? loading,
@@ -70,7 +67,6 @@ class NoticeController extends _$NoticeController {
   NoticeViewState build() {
     _disposed = false;
     ref.onDispose(() => _disposed = true);
-    // Defer initial fetch until Riverpod has installed the initial state.
     Future<void>.microtask(() async {
       if (!_disposed) await refresh(initial: true);
     });
@@ -108,7 +104,6 @@ class NoticeController extends _$NoticeController {
       state = state.copyWith(clearExpanded: true);
       return;
     }
-    // Read the current state rather than trusting a stale card callback.
     final current = state.notices.where((item) => item.id == notice.id);
     if (current.isEmpty) return;
     state = state.copyWith(expandedId: notice.id);
@@ -117,7 +112,6 @@ class NoticeController extends _$NoticeController {
 
   Future<void> markAll() => _save(const SaveAction.all());
   Future<void> retry(SaveAction action) => _save(action);
-
   Future<void> _save(SaveAction action) async {
     if (_disposed || state.saving || state.loading || state.loadFailed) return;
     final before = state.notices;
@@ -126,8 +120,6 @@ class NoticeController extends _$NoticeController {
         .map((n) => n.id)
         .toSet();
     if (targets.isEmpty) return;
-    // Lock all writes and refresh until this transaction settles. This makes
-    // snapshot rollback safe even with rapid repeated taps.
     state = state.copyWith(
       saving: true,
       clearExpanded: action.id == null,

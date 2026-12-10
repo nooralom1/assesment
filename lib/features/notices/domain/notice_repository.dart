@@ -6,7 +6,6 @@ abstract interface class NoticeRepository {
   Future<void> markAllRead();
 }
 
-/// Debug controls are exposed as a domain contract, not a data-layer import.
 abstract interface class NoticeDebug {
   void failNextLoad();
   void failNextSave();
