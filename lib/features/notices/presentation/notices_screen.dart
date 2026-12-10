@@ -514,222 +514,212 @@ class _NoticeCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: busy ? null : onTap,
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (unread) Container(width: 4, color: c.primary),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      unread ? 14 : AppSpace.lg,
-                      AppSpace.lg,
-                      AppSpace.lg,
-                      AppSpace.lg,
-                    ),
-                    child: Column(
+          child: Stack(
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  unread ? 18 : AppSpace.lg,
+                  AppSpace.lg,
+                  AppSpace.lg,
+                  AppSpace.lg,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Stack(
+                          clipBehavior: Clip.none,
                           children: [
-                            Stack(
-                              clipBehavior: Clip.none,
-                              children: [
-                                Container(
-                                  width: AppSpace.iconTile,
-                                  height: AppSpace.iconTile,
+                            Container(
+                              width: AppSpace.iconTile,
+                              height: AppSpace.iconTile,
+                              decoration: BoxDecoration(
+                                color: unread
+                                    ? c.primaryContainer
+                                    : c.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Icon(
+                                switch (notice.category) {
+                                  'classes' => Icons.video_library_rounded,
+                                  'exams' => Icons.assignment_rounded,
+                                  _ => Icons.campaign_rounded,
+                                },
+                                color: unread ? c.primary : c.onSurfaceVariant,
+                                size: 22,
+                              ),
+                            ),
+                            if (unread)
+                              Positioned(
+                                top: -3,
+                                right: -3,
+                                child: Container(
+                                  width: 11,
+                                  height: 11,
                                   decoration: BoxDecoration(
-                                    color: unread
-                                        ? c.primaryContainer
-                                        : c.surfaceContainerHighest,
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                  child: Icon(
-                                    switch (notice.category) {
-                                      'classes' => Icons.video_library_rounded,
-                                      'exams' => Icons.assignment_rounded,
-                                      _ => Icons.campaign_rounded,
-                                    },
-                                    color: unread
-                                        ? c.primary
-                                        : c.onSurfaceVariant,
-                                    size: 22,
-                                  ),
-                                ),
-                                if (unread)
-                                  Positioned(
-                                    top: -3,
-                                    right: -3,
-                                    child: Container(
-                                      width: 11,
-                                      height: 11,
-                                      decoration: BoxDecoration(
-                                        color: c.primary,
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: c.surface,
-                                          width: 2,
-                                        ),
-                                      ),
+                                    color: c.primary,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: c.surface,
+                                      width: 2,
                                     ),
                                   ),
-                              ],
-                            ),
-                            const SizedBox(width: AppSpace.md),
-                            Expanded(
-                              child: Column(
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(width: AppSpace.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          title,
-                                          style: theme.textTheme.titleMedium
-                                              ?.copyWith(
-                                                fontWeight: unread
-                                                    ? FontWeight.w800
-                                                    : FontWeight.w500,
-                                                color: unread
-                                                    ? c.onSurface
-                                                    : c.onSurfaceVariant,
-                                                height: 1.25,
-                                              ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: AppSpace.sm),
-                                      AnimatedRotation(
-                                        turns: expanded ? 0.5 : 0,
-                                        duration: const Duration(
-                                          milliseconds: 200,
-                                        ),
-                                        child: Icon(
-                                          Icons.keyboard_arrow_down_rounded,
-                                          color: unread
-                                              ? c.primary
-                                              : c.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ],
+                                  Expanded(
+                                    child: Text(
+                                      title,
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                            fontWeight: unread
+                                                ? FontWeight.w800
+                                                : FontWeight.w500,
+                                            color: unread
+                                                ? c.onSurface
+                                                : c.onSurfaceVariant,
+                                            height: 1.25,
+                                          ),
+                                    ),
                                   ),
-                                  const SizedBox(height: 6),
-                                  Wrap(
-                                    spacing: 8,
-                                    runSpacing: 6,
-                                    crossAxisAlignment:
-                                        WrapCrossAlignment.center,
-                                    children: [
-                                      Text(
-                                        formattedTime,
-                                        style: theme.textTheme.bodySmall
-                                            ?.copyWith(
-                                              color: c.onSurfaceVariant,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                      ),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 2,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: unread
-                                              ? c.surfaceContainerHighest
-                                              : c.surfaceContainerHighest
-                                                    .withValues(alpha: 0.6),
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          category,
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                                color: c.onSurfaceVariant,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 2,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: unread
-                                              ? c.primaryContainer
-                                              : Colors.transparent,
-                                          borderRadius: BorderRadius.circular(
-                                            999,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              unread
-                                                  ? Icons.fiber_new_rounded
-                                                  : Icons.done_all_rounded,
-                                              size: 14,
-                                              color: unread
-                                                  ? c.onPrimaryContainer
-                                                  : c.onSurfaceVariant,
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              (unread ? 'new' : 'read').tr(),
-                                              style: theme.textTheme.labelSmall
-                                                  ?.copyWith(
-                                                    color: unread
-                                                        ? c.onPrimaryContainer
-                                                        : c.onSurfaceVariant,
-                                                    fontWeight: unread
-                                                        ? FontWeight.w700
-                                                        : FontWeight.w500,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                                  const SizedBox(width: AppSpace.sm),
+                                  AnimatedRotation(
+                                    turns: expanded ? 0.5 : 0,
+                                    duration: const Duration(milliseconds: 200),
+                                    child: Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      color: unread
+                                          ? c.primary
+                                          : c.onSurfaceVariant,
+                                    ),
                                   ),
                                 ],
                               ),
-                            ),
-                          ],
-                        ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeOutCubic,
-                          alignment: Alignment.topCenter,
-                          child: expanded
-                              ? Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const SizedBox(height: AppSpace.md),
-                                    Divider(height: 1, color: c.outlineVariant),
-                                    const SizedBox(height: AppSpace.md),
-                                    Text(
-                                      bn ? notice.bodyBn : notice.bodyEn,
-                                      style: theme.textTheme.bodyMedium
+                              const SizedBox(height: 6),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 6,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    formattedTime,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: c.onSurfaceVariant,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: unread
+                                          ? c.surfaceContainerHighest
+                                          : c.surfaceContainerHighest
+                                                .withValues(alpha: 0.6),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      category,
+                                      style: theme.textTheme.labelSmall
                                           ?.copyWith(
-                                            color: c.onSurface,
-                                            height: 1.55,
+                                            color: c.onSurfaceVariant,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                     ),
-                                  ],
-                                )
-                              : const SizedBox(width: double.infinity),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: unread
+                                          ? c.primaryContainer
+                                          : Colors.transparent,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          unread
+                                              ? Icons.fiber_new_rounded
+                                              : Icons.done_all_rounded,
+                                          size: 14,
+                                          color: unread
+                                              ? c.onPrimaryContainer
+                                              : c.onSurfaceVariant,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          (unread ? 'new' : 'read').tr(),
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: unread
+                                                    ? c.onPrimaryContainer
+                                                    : c.onSurfaceVariant,
+                                                fontWeight: unread
+                                                    ? FontWeight.w700
+                                                    : FontWeight.w500,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
-                  ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      alignment: Alignment.topCenter,
+                      child: expanded
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: AppSpace.md),
+                                Divider(height: 1, color: c.outlineVariant),
+                                const SizedBox(height: AppSpace.md),
+                                Text(
+                                  bn ? notice.bodyBn : notice.bodyEn,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: c.onSurface,
+                                    height: 1.55,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : const SizedBox(width: double.infinity),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              if (unread)
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 4,
+                  child: ColoredBox(color: c.primary),
+                ),
+            ],
           ),
         ),
       ),
