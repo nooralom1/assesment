@@ -28,16 +28,18 @@ Future<void> main() async {
   );
   final dio = Dio(BaseOptions(baseUrl: 'https://notice101.invalid'));
   dio.httpClientAdapter = adapter;
-  runApp(EasyLocalization(
-    supportedLocales: const [Locale('en'), Locale('bn')],
-    path: 'assets/translations',
-    fallbackLocale: const Locale('en'),
-    child: ProviderScope(
-      overrides: [
-        noticeRepositoryProvider.overrideWithValue(DioNoticeRepository(dio)),
-        noticeDebugProvider.overrideWithValue(adapter),
-      ],
-      child: const NoticeApp(),
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('bn')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      child: ProviderScope(
+        overrides: [
+          noticeRepositoryProvider.overrideWithValue(DioNoticeRepository(dio)),
+          noticeDebugProvider.overrideWithValue(adapter),
+        ],
+        child: const NoticeApp(),
+      ),
     ),
-  ));
+  );
 }

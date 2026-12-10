@@ -10,17 +10,37 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late SharedPreferences prefs;
   bool online = true;
-  final fixture = jsonEncode({'notices': [
-    {'id': 'n_001', 'category': 'classes', 'title_en': 'Class',
-      'title_bn': 'ক্লাস', 'body_en': 'Details', 'body_bn': 'বিস্তারিত',
-      'published_at': '09:45:00', 'is_read': false},
-    {'id': 'n_002', 'category': 'general', 'title_en': 'Holiday',
-      'title_bn': 'ছুটি', 'body_en': 'Details', 'body_bn': 'বিস্তারিত',
-      'published_at': '11:59:59', 'is_read': true},
-  ]});
-  MockNoticeApi adapter() => MockNoticeApi(loadJson: () async => fixture,
-      preferences: prefs, isOnline: () async => online,
-      loadDelay: Duration.zero, saveDelay: Duration.zero);
+  final fixture = jsonEncode({
+    'notices': [
+      {
+        'id': 'n_001',
+        'category': 'classes',
+        'title_en': 'Class',
+        'title_bn': 'ক্লাস',
+        'body_en': 'Details',
+        'body_bn': 'বিস্তারিত',
+        'published_at': '09:45:00',
+        'is_read': false,
+      },
+      {
+        'id': 'n_002',
+        'category': 'general',
+        'title_en': 'Holiday',
+        'title_bn': 'ছুটি',
+        'body_en': 'Details',
+        'body_bn': 'বিস্তারিত',
+        'published_at': '11:59:59',
+        'is_read': true,
+      },
+    ],
+  });
+  MockNoticeApi adapter() => MockNoticeApi(
+    loadJson: () async => fixture,
+    preferences: prefs,
+    isOnline: () async => online,
+    loadDelay: Duration.zero,
+    saveDelay: Duration.zero,
+  );
   DioNoticeRepository repository(MockNoticeApi api) {
     final dio = Dio(BaseOptions(baseUrl: 'https://notice101.invalid'));
     dio.httpClientAdapter = api;

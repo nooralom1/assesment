@@ -1,32 +1,204 @@
-// Bootstrap companion, checked in to allow launch before running codegen.
-// Replace with canonical Freezed output using dart run build_runner build.
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
 part of 'notice.dart';
 
-mixin _$Notice {
-  String get id => throw UnsupportedError('Notice factory implementation required');
-  String get category => throw UnsupportedError('Notice factory implementation required');
-  String get titleEn => throw UnsupportedError('Notice factory implementation required');
-  String get titleBn => throw UnsupportedError('Notice factory implementation required');
-  String get bodyEn => throw UnsupportedError('Notice factory implementation required');
-  String get bodyBn => throw UnsupportedError('Notice factory implementation required');
-  String get publishedAt => throw UnsupportedError('Notice factory implementation required');
-  bool get isRead => throw UnsupportedError('Notice factory implementation required');
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
 
-  Notice copyWith({
-    String? id,
-    String? category,
-    String? titleEn,
-    String? titleBn,
-    String? bodyEn,
-    String? bodyBn,
-    String? publishedAt,
-    bool? isRead,
-  }) => throw UnsupportedError('Notice factory implementation required');
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
+
+/// @nodoc
+mixin _$Notice {
+  String get id => throw _privateConstructorUsedError;
+  String get category => throw _privateConstructorUsedError;
+  String get titleEn => throw _privateConstructorUsedError;
+  String get titleBn => throw _privateConstructorUsedError;
+  String get bodyEn => throw _privateConstructorUsedError;
+  String get bodyBn => throw _privateConstructorUsedError;
+  String get publishedAt => throw _privateConstructorUsedError;
+  bool get isRead => throw _privateConstructorUsedError;
+
+  /// Create a copy of Notice
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NoticeCopyWith<Notice> get copyWith => throw _privateConstructorUsedError;
 }
 
-final class _Notice implements Notice {
-  const _Notice({
+/// @nodoc
+abstract class $NoticeCopyWith<$Res> {
+  factory $NoticeCopyWith(Notice value, $Res Function(Notice) then) =
+      _$NoticeCopyWithImpl<$Res, Notice>;
+  @useResult
+  $Res call({
+    String id,
+    String category,
+    String titleEn,
+    String titleBn,
+    String bodyEn,
+    String bodyBn,
+    String publishedAt,
+    bool isRead,
+  });
+}
+
+/// @nodoc
+class _$NoticeCopyWithImpl<$Res, $Val extends Notice>
+    implements $NoticeCopyWith<$Res> {
+  _$NoticeCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of Notice
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? category = null,
+    Object? titleEn = null,
+    Object? titleBn = null,
+    Object? bodyEn = null,
+    Object? bodyBn = null,
+    Object? publishedAt = null,
+    Object? isRead = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            category: null == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
+                      as String,
+            titleEn: null == titleEn
+                ? _value.titleEn
+                : titleEn // ignore: cast_nullable_to_non_nullable
+                      as String,
+            titleBn: null == titleBn
+                ? _value.titleBn
+                : titleBn // ignore: cast_nullable_to_non_nullable
+                      as String,
+            bodyEn: null == bodyEn
+                ? _value.bodyEn
+                : bodyEn // ignore: cast_nullable_to_non_nullable
+                      as String,
+            bodyBn: null == bodyBn
+                ? _value.bodyBn
+                : bodyBn // ignore: cast_nullable_to_non_nullable
+                      as String,
+            publishedAt: null == publishedAt
+                ? _value.publishedAt
+                : publishedAt // ignore: cast_nullable_to_non_nullable
+                      as String,
+            isRead: null == isRead
+                ? _value.isRead
+                : isRead // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$NoticeImplCopyWith<$Res> implements $NoticeCopyWith<$Res> {
+  factory _$$NoticeImplCopyWith(
+    _$NoticeImpl value,
+    $Res Function(_$NoticeImpl) then,
+  ) = __$$NoticeImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String category,
+    String titleEn,
+    String titleBn,
+    String bodyEn,
+    String bodyBn,
+    String publishedAt,
+    bool isRead,
+  });
+}
+
+/// @nodoc
+class __$$NoticeImplCopyWithImpl<$Res>
+    extends _$NoticeCopyWithImpl<$Res, _$NoticeImpl>
+    implements _$$NoticeImplCopyWith<$Res> {
+  __$$NoticeImplCopyWithImpl(
+    _$NoticeImpl _value,
+    $Res Function(_$NoticeImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of Notice
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? category = null,
+    Object? titleEn = null,
+    Object? titleBn = null,
+    Object? bodyEn = null,
+    Object? bodyBn = null,
+    Object? publishedAt = null,
+    Object? isRead = null,
+  }) {
+    return _then(
+      _$NoticeImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        category: null == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as String,
+        titleEn: null == titleEn
+            ? _value.titleEn
+            : titleEn // ignore: cast_nullable_to_non_nullable
+                  as String,
+        titleBn: null == titleBn
+            ? _value.titleBn
+            : titleBn // ignore: cast_nullable_to_non_nullable
+                  as String,
+        bodyEn: null == bodyEn
+            ? _value.bodyEn
+            : bodyEn // ignore: cast_nullable_to_non_nullable
+                  as String,
+        bodyBn: null == bodyBn
+            ? _value.bodyBn
+            : bodyBn // ignore: cast_nullable_to_non_nullable
+                  as String,
+        publishedAt: null == publishedAt
+            ? _value.publishedAt
+            : publishedAt // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isRead: null == isRead
+            ? _value.isRead
+            : isRead // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$NoticeImpl implements _Notice {
+  const _$NoticeImpl({
     required this.id,
     required this.category,
     required this.titleEn,
@@ -55,42 +227,82 @@ final class _Notice implements Notice {
   final bool isRead;
 
   @override
-  Notice copyWith({
-    String? id,
-    String? category,
-    String? titleEn,
-    String? titleBn,
-    String? bodyEn,
-    String? bodyBn,
-    String? publishedAt,
-    bool? isRead,
-  }) => _Notice(
-    id: id ?? this.id,
-    category: category ?? this.category,
-    titleEn: titleEn ?? this.titleEn,
-    titleBn: titleBn ?? this.titleBn,
-    bodyEn: bodyEn ?? this.bodyEn,
-    bodyBn: bodyBn ?? this.bodyBn,
-    publishedAt: publishedAt ?? this.publishedAt,
-    isRead: isRead ?? this.isRead,
+  String toString() {
+    return 'Notice(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NoticeImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.titleEn, titleEn) || other.titleEn == titleEn) &&
+            (identical(other.titleBn, titleBn) || other.titleBn == titleBn) &&
+            (identical(other.bodyEn, bodyEn) || other.bodyEn == bodyEn) &&
+            (identical(other.bodyBn, bodyBn) || other.bodyBn == bodyBn) &&
+            (identical(other.publishedAt, publishedAt) ||
+                other.publishedAt == publishedAt) &&
+            (identical(other.isRead, isRead) || other.isRead == isRead));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    category,
+    titleEn,
+    titleBn,
+    bodyEn,
+    bodyBn,
+    publishedAt,
+    isRead,
   );
 
+  /// Create a copy of Notice
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is _Notice &&
-      other.id == id &&
-      other.category == category &&
-      other.titleEn == titleEn &&
-      other.titleBn == titleBn &&
-      other.bodyEn == bodyEn &&
-      other.bodyBn == bodyBn &&
-      other.publishedAt == publishedAt &&
-      other.isRead == isRead;
+  @pragma('vm:prefer-inline')
+  _$$NoticeImplCopyWith<_$NoticeImpl> get copyWith =>
+      __$$NoticeImplCopyWithImpl<_$NoticeImpl>(this, _$identity);
+}
+
+abstract class _Notice implements Notice {
+  const factory _Notice({
+    required final String id,
+    required final String category,
+    required final String titleEn,
+    required final String titleBn,
+    required final String bodyEn,
+    required final String bodyBn,
+    required final String publishedAt,
+    required final bool isRead,
+  }) = _$NoticeImpl;
 
   @override
-  int get hashCode => Object.hash(id, category, titleEn, titleBn, bodyEn, bodyBn, publishedAt, isRead);
-
+  String get id;
   @override
-  String toString() => 'Notice(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead)';
+  String get category;
+  @override
+  String get titleEn;
+  @override
+  String get titleBn;
+  @override
+  String get bodyEn;
+  @override
+  String get bodyBn;
+  @override
+  String get publishedAt;
+  @override
+  bool get isRead;
+
+  /// Create a copy of Notice
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NoticeImplCopyWith<_$NoticeImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

@@ -7,12 +7,26 @@ import 'package:assesment/features/notices/presentation/notice_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const first = Notice(id: 'one', category: 'classes', titleEn: 'Class',
-    titleBn: 'ক্লাস', bodyEn: 'Details', bodyBn: 'বিস্তারিত',
-    publishedAt: '09:45:00', isRead: false);
-const second = Notice(id: 'two', category: 'exams', titleEn: 'Exam',
-    titleBn: 'পরীক্ষা', bodyEn: 'Details', bodyBn: 'বিস্তারিত',
-    publishedAt: '10:00:00', isRead: false);
+const first = Notice(
+  id: 'one',
+  category: 'classes',
+  titleEn: 'Class',
+  titleBn: 'ক্লাস',
+  bodyEn: 'Details',
+  bodyBn: 'বিস্তারিত',
+  publishedAt: '09:45:00',
+  isRead: false,
+);
+const second = Notice(
+  id: 'two',
+  category: 'exams',
+  titleEn: 'Exam',
+  titleBn: 'পরীক্ষা',
+  bodyEn: 'Details',
+  bodyBn: 'বিস্তারিত',
+  publishedAt: '10:00:00',
+  isRead: false,
+);
 
 class FakeRepo implements NoticeRepository {
   bool failLoad = false;
@@ -24,12 +38,16 @@ class FakeRepo implements NoticeRepository {
     if (failLoad) throw StateError('load');
     return items.where((n) => !unreadOnly || !n.isRead).toList();
   }
+
   @override
   Future<void> markRead(String id) async {
     calls++;
     await pending?.future;
-    items = items.map((n) => n.id == id ? n.copyWith(isRead: true) : n).toList();
+    items = items
+        .map((n) => n.id == id ? n.copyWith(isRead: true) : n)
+        .toList();
   }
+
   @override
   Future<void> markAllRead() async {
     calls++;
@@ -46,9 +64,9 @@ void main() {
 
   setUp(() {
     repo = FakeRepo();
-    container = ProviderContainer(overrides: [
-      noticeRepositoryProvider.overrideWithValue(repo),
-    ]);
+    container = ProviderContainer(
+      overrides: [noticeRepositoryProvider.overrideWithValue(repo)],
+    );
     controller = container.read(noticeControllerProvider.notifier);
   });
   tearDown(() => container.dispose());
@@ -111,8 +129,9 @@ void main() {
   });
 
   test('fetch error then retry, empty result', () async {
-    repo.failLoad = true;
     await settle();
+    repo.failLoad = true;
+    await controller.refresh();
     expect(view().loadFailed, isTrue);
     repo.failLoad = false;
     repo.items = [];

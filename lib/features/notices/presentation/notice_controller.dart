@@ -25,11 +25,15 @@ class NoticeViewState {
   final SaveAction? failedSave;
 
   int get unreadCount => notices.where((n) => !n.isRead).length;
-  List<Notice> get visible => notices.where((n) => switch (filter) {
-    NoticeFilter.all => true,
-    NoticeFilter.unread => !n.isRead || n.id == expandedId,
-    _ => n.category == filter.name,
-  }).toList();
+  List<Notice> get visible => notices
+      .where(
+        (n) => switch (filter) {
+          NoticeFilter.all => true,
+          NoticeFilter.unread => !n.isRead || n.id == expandedId,
+          _ => n.category == filter.name,
+        },
+      )
+      .toList();
 
   NoticeViewState copyWith({
     List<Notice>? notices,
@@ -75,12 +79,19 @@ class NoticeController extends _$NoticeController {
 
   Future<void> refresh({bool initial = false}) async {
     if (_disposed || state.saving || (state.loading && !initial)) return;
-    state = state.copyWith(loading: true, loadFailed: false,
-        clearExpanded: true, clearFailure: true);
+    state = state.copyWith(
+      loading: true,
+      loadFailed: false,
+      clearExpanded: true,
+      clearFailure: true,
+    );
     try {
       final notices = await ref.read(noticeRepositoryProvider).fetch();
       if (_disposed) return;
-      state = state.copyWith(notices: List.unmodifiable(notices), loading: false);
+      state = state.copyWith(
+        notices: List.unmodifiable(notices),
+        loading: false,
+      );
     } catch (_) {
       if (_disposed) return;
       state = state.copyWith(loading: false, loadFailed: true);
@@ -110,8 +121,10 @@ class NoticeController extends _$NoticeController {
   Future<void> _save(SaveAction action) async {
     if (_disposed || state.saving || state.loading || state.loadFailed) return;
     final before = state.notices;
-    final targets = before.where((n) => !n.isRead &&
-        (action.id == null || n.id == action.id)).map((n) => n.id).toSet();
+    final targets = before
+        .where((n) => !n.isRead && (action.id == null || n.id == action.id))
+        .map((n) => n.id)
+        .toSet();
     if (targets.isEmpty) return;
     // Lock all writes and refresh until this transaction settles. This makes
     // snapshot rollback safe even with rapid repeated taps.
@@ -119,8 +132,11 @@ class NoticeController extends _$NoticeController {
       saving: true,
       clearExpanded: action.id == null,
       clearFailure: true,
-      notices: List.unmodifiable(before.map((n) => targets.contains(n.id)
-          ? n.copyWith(isRead: true) : n)),
+      notices: List.unmodifiable(
+        before.map(
+          (n) => targets.contains(n.id) ? n.copyWith(isRead: true) : n,
+        ),
+      ),
     );
     try {
       final repo = ref.read(noticeRepositoryProvider);
@@ -133,7 +149,11 @@ class NoticeController extends _$NoticeController {
       state = state.copyWith(saving: false);
     } catch (_) {
       if (_disposed) return;
-      state = state.copyWith(notices: before, saving: false, failedSave: action);
+      state = state.copyWith(
+        notices: before,
+        saving: false,
+        failedSave: action,
+      );
     }
   }
 }

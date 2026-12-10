@@ -52,13 +52,20 @@ class MockNoticeApi implements HttpClientAdapter, NoticeDebug {
   }
 
   ResponseBody _response(int status, Map<String, dynamic> body) =>
-      ResponseBody.fromString(jsonEncode(body), status, headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      });
+      ResponseBody.fromString(
+        jsonEncode(body),
+        status,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options,
-      Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     final isLoad = options.method == 'GET';
     final fail = isLoad ? _failLoad : _failSave;
     if (isLoad) {
@@ -88,10 +95,13 @@ class MockNoticeApi implements HttpClientAdapter, NoticeDebug {
     if (!all && !items.any((n) => n['id'] == id)) {
       return _response(404, {});
     }
-    final changed = items.where((n) =>
-        (all || n['id'] == id) && n['is_read'] == false).toList();
-    final readIds = items.where((n) => n['is_read'] == true || changed.contains(n))
-        .map((n) => n['id'] as String).toList();
+    final changed = items
+        .where((n) => (all || n['id'] == id) && n['is_read'] == false)
+        .toList();
+    final readIds = items
+        .where((n) => n['is_read'] == true || changed.contains(n))
+        .map((n) => n['id'] as String)
+        .toList();
     // Persist first; a failed write does not mutate the mock server state.
     if (!await preferences.setStringList(storageKey, readIds)) {
       return _response(500, {});
@@ -99,9 +109,10 @@ class MockNoticeApi implements HttpClientAdapter, NoticeDebug {
     for (final n in changed) {
       n['is_read'] = true;
     }
-    return _response(200, all
-        ? {'updated': changed.length}
-        : {'id': id, 'is_read': true});
+    return _response(
+      200,
+      all ? {'updated': changed.length} : {'id': id, 'is_read': true},
+    );
   }
 
   @override

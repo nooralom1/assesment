@@ -14,11 +14,15 @@ class NoticeApp extends StatefulWidget {
 
 class _NoticeAppState extends State<NoticeApp> {
   ThemeMode _mode = ThemeMode.system;
-  late final GoRouter _router = GoRouter(routes: [
-    GoRoute(path: '/', builder: (context, state) => NoticesScreen(
-      onThemeChanged: _changeTheme,
-    )),
-  ]);
+  late final GoRouter _router = GoRouter(
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (context, state) =>
+            NoticesScreen(onThemeChanged: _changeTheme),
+      ),
+    ],
+  );
 
   void _changeTheme(ThemeMode mode) => setState(() => _mode = mode);
 
