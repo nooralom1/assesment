@@ -114,6 +114,7 @@ class NoticeController extends _$NoticeController {
     // snapshot rollback safe even with rapid repeated taps.
     state = state.copyWith(
       saving: true,
+      clearExpanded: action.id == null,
       clearFailure: true,
       notices: List.unmodifiable(before.map((n) => targets.contains(n.id)
           ? n.copyWith(isRead: true) : n)),
