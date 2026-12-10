@@ -1,20 +1,8 @@
-# Exclude Flutter platform scaffolding from GitHub language statistics
+# Exclude Android and iOS platform scaffolding from GitHub language statistics
 android/** linguist-vendored linguist-detectable=false
 ios/** linguist-vendored linguist-detectable=false
-linux/** linguist-vendored linguist-detectable=false
-macos/** linguist-vendored linguist-detectable=false
-web/** linguist-vendored linguist-detectable=false
-windows/** linguist-vendored linguist-detectable=false
 
-# Explicit extension rules for GitHub Linguist
-*.cpp linguist-detectable=false
-*.cc linguist-detectable=false
-*.c linguist-detectable=false
-*.h linguist-detectable=false
-*.cmake linguist-detectable=false
-CMakeLists.txt linguist-detectable=false
 *.swift linguist-detectable=false
-*.html linguist-detectable=false
 *.kt linguist-detectable=false
 
 # Mark generated Dart files
