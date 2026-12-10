@@ -7,7 +7,7 @@ abstract final class AppSpace {
   static const lg = 16.0;
   static const xl = 24.0;
   static const xxl = 32.0;
-  static const radius = 18.0;
+  static const radius = 20.0;
   static const iconTile = 48.0;
 }
 
@@ -19,50 +19,56 @@ abstract final class AppTheme {
           seedColor: const Color(0xFF0891B2),
           brightness: brightness,
         ).copyWith(
-          primary: dark ? const Color(0xFF71D5EA) : const Color(0xFF087E9A),
-          onPrimary: dark ? const Color(0xFF0F2530) : Colors.white,
+          primary: dark ? const Color(0xFF38BDF8) : const Color(0xFF0891B2),
+          onPrimary: dark ? const Color(0xFF08202B) : Colors.white,
           primaryContainer: dark
-              ? const Color(0xFF153E49)
+              ? const Color(0xFF133A47)
               : const Color(0xFFE6F6FA),
           onPrimaryContainer: dark
               ? const Color(0xFFB5EEFA)
-              : const Color(0xFF0F5363),
-          surface: dark ? const Color(0xFF14242D) : Colors.white,
-          onSurface: dark ? const Color(0xFFE9F2F6) : const Color(0xFF0F2530),
-          error: dark ? const Color(0xFFFFA4A7) : const Color(0xFFB3262D),
+              : const Color(0xFF0A5C70),
+          secondary: dark ? const Color(0xFF22D3EE) : const Color(0xFF0E7490),
+          surface: dark ? const Color(0xFF13222B) : Colors.white,
+          surfaceContainerLow: dark
+              ? const Color(0xFF0F1B22)
+              : const Color(0xFFF8FAFC),
+          surfaceContainerHighest: dark
+              ? const Color(0xFF1E323D)
+              : const Color(0xFFE9F1F4),
+          onSurface: dark ? const Color(0xFFEAF3F7) : const Color(0xFF0F2530),
+          onSurfaceVariant: dark
+              ? const Color(0xFF94A9B4)
+              : const Color(0xFF566B76),
+          error: dark ? const Color(0xFFFF8A8E) : const Color(0xFFE5484D),
           errorContainer: dark
-              ? const Color(0xFF55282D)
-              : const Color(0xFFFDE8E9),
+              ? const Color(0xFF4C2024)
+              : const Color(0xFFFEECEE),
           outlineVariant: dark
-              ? const Color(0xFF354850)
-              : const Color(0xFFDDE7EB),
+              ? const Color(0xFF243944)
+              : const Color(0xFFE1EBEF),
         );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: dark
-          ? const Color(0xFF0D1921)
-          : const Color(0xFFF5F8FA),
+          ? const Color(0xFF0B151B)
+          : const Color(0xFFF3F7F9),
       appBarTheme: AppBarTheme(
         backgroundColor: dark
-            ? const Color(0xFF0D1921)
-            : const Color(0xFFF5F8FA),
+            ? const Color(0xFF0B151B)
+            : const Color(0xFFF3F7F9),
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
-      ),
-      chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        side: BorderSide(color: scheme.outlineVariant),
-        selectedColor: scheme.primaryContainer,
-        backgroundColor: scheme.surface,
-        labelPadding: const EdgeInsets.symmetric(horizontal: AppSpace.xs),
+        elevation: 0,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpace.md),
-        ),
+        backgroundColor: dark
+            ? const Color(0xFF1D313C)
+            : const Color(0xFF0F2530),
+        contentTextStyle: const TextStyle(color: Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );
   }

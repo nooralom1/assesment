@@ -18,7 +18,9 @@ class NoticesScreen extends ConsumerWidget {
     final controller = ref.read(noticeControllerProvider.notifier);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
     final bn = context.locale.languageCode == 'bn';
+
     ref.listen(noticeControllerProvider, (previous, next) {
       final failure = next.failedSave;
       if (failure != null && previous?.failedSave != failure) {
@@ -30,6 +32,7 @@ class NoticesScreen extends ConsumerWidget {
               duration: const Duration(seconds: 8),
               action: SnackBarAction(
                 label: 'retry'.tr(),
+                textColor: colors.primary,
                 onPressed: () {
                   controller.retry(failure);
                 },
@@ -38,34 +41,58 @@ class NoticesScreen extends ConsumerWidget {
           );
       }
     });
+
+    final canMarkAll =
+        !view.loading &&
+        !view.loadFailed &&
+        !view.saving &&
+        view.unreadCount > 0;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'app_name'.tr(),
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
+        titleSpacing: AppSpace.lg,
+        title: Row(
+          children: [
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: colors.primaryContainer,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                Icons.campaign_rounded,
+                size: 18,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(width: AppSpace.sm),
+            Text(
+              'app_name'.tr(),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.3,
+              ),
+            ),
+          ],
         ),
         actions: [
           IconButton(
             tooltip: 'language'.tr(),
             onPressed: () => context.setLocale(Locale(bn ? 'en' : 'bn')),
-            icon: const Icon(Icons.translate_rounded),
+            icon: const Icon(Icons.translate_rounded, size: 21),
           ),
           IconButton(
             tooltip: 'theme'.tr(),
-            onPressed: () => onThemeChanged(
-              theme.brightness == Brightness.dark
-                  ? ThemeMode.light
-                  : ThemeMode.dark,
-            ),
+            onPressed: () =>
+                onThemeChanged(dark ? ThemeMode.light : ThemeMode.dark),
             icon: Icon(
-              theme.brightness == Brightness.dark
-                  ? Icons.light_mode_outlined
-                  : Icons.dark_mode_outlined,
+              dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+              size: 21,
             ),
           ),
           if (kDebugMode) _DebugMenu(view: view),
+          const SizedBox(width: AppSpace.xs),
         ],
       ),
       body: SafeArea(
@@ -75,7 +102,7 @@ class NoticesScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpace.lg,
-                AppSpace.sm,
+                AppSpace.xs,
                 AppSpace.lg,
                 AppSpace.md,
               ),
@@ -83,117 +110,52 @@ class NoticesScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(
                         child: Text(
                           'notices'.tr(),
                           style: theme.textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w800,
+                            letterSpacing: -0.6,
                           ),
                         ),
                       ),
-                      TextButton(
-                        onPressed:
-                            view.loading ||
-                                view.loadFailed ||
-                                view.saving ||
-                                view.unreadCount == 0
-                            ? null
-                            : () {
-                                controller.markAll();
-                              },
-                        child: Text('mark_all'.tr()),
+                      TextButton.icon(
+                        onPressed: canMarkAll ? controller.markAll : null,
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpace.md,
+                            vertical: AppSpace.xs,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                        ),
+                        icon: const Icon(Icons.done_all_rounded, size: 18),
+                        label: Text(
+                          'mark_all'.tr(),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: AppSpace.sm),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer,
-                      borderRadius: BorderRadius.circular(AppSpace.radius),
-                    ),
-                    padding: const EdgeInsets.all(AppSpace.lg),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.notifications_active_outlined,
-                          color: colors.onPrimaryContainer,
-                          size: 28,
-                        ),
-                        const SizedBox(width: AppSpace.md),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'stay_informed'.tr(),
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  color: colors.onPrimaryContainer,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: AppSpace.xs),
-                              Text(
-                                'school_updates'.tr(),
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: colors.onPrimaryContainer,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: AppSpace.sm),
-                        Semantics(
-                          label: 'unread_count'.tr(
-                            args: [_number(context, view.unreadCount)],
-                          ),
-                          excludeSemantics: true,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpace.md,
-                              vertical: AppSpace.sm,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colors.primary,
-                              borderRadius: BorderRadius.circular(AppSpace.md),
-                            ),
-                            child: Text(
-                              view.loading || view.loadFailed
-                                  ? '—'
-                                  : _number(context, view.unreadCount),
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                color: colors.onPrimary,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _HeroBanner(view: view),
                   const SizedBox(height: AppSpace.md),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        for (final filter in NoticeFilter.values)
-                          Padding(
-                            padding: const EdgeInsets.only(right: AppSpace.sm),
-                            child: ChoiceChip(
-                              label: Text('filter_${filter.name}'.tr()),
-                              selected: view.filter == filter,
-                              onSelected: (_) =>
-                                  controller.selectFilter(filter),
-                            ),
-                          ),
-                      ],
-                    ),
+                  _FilterBar(
+                    selected: view.filter,
+                    unreadCount: view.loading || view.loadFailed
+                        ? null
+                        : view.unreadCount,
+                    onSelect: controller.selectFilter,
                   ),
                 ],
               ),
             ),
             Expanded(
               child: RefreshIndicator(
+                color: colors.primary,
                 onRefresh: controller.refresh,
                 child: _body(context, view, controller),
               ),
@@ -213,20 +175,23 @@ class NoticesScreen extends ConsumerWidget {
     if (view.loading) {
       return ListView.builder(
         physics: physics,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpace.lg,
+          AppSpace.xs,
+          AppSpace.lg,
+          AppSpace.xl,
+        ),
         itemCount: 6,
-        itemBuilder: (_, index) => const _SkeletonCard(),
+        itemBuilder: (_, index) => _SkeletonCard(index: index),
       );
     }
     if (view.loadFailed) {
       return _EmptyPanel(
-        icon: Icons.cloud_off_outlined,
+        icon: Icons.cloud_off_rounded,
         title: 'load_failed',
         description: 'check_connection',
         error: true,
-        onRetry: () {
-          controller.refresh();
-        },
+        onRetry: controller.refresh,
       );
     }
     final notices = view.visible;
@@ -255,11 +220,222 @@ class NoticesScreen extends ConsumerWidget {
           notice: notice,
           expanded: view.expandedId == notice.id,
           busy: view.saving,
-          onTap: () {
-            controller.toggleNotice(notice);
-          },
+          onTap: () => controller.toggleNotice(notice),
         );
       },
+    );
+  }
+}
+
+class _HeroBanner extends StatelessWidget {
+  const _HeroBanner({required this.view});
+  final NoticeViewState view;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    final countText = view.loading || view.loadFailed
+        ? '—'
+        : _number(context, view.unreadCount);
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: dark
+              ? [const Color(0xFF0E4A5C), const Color(0xFF09313E)]
+              : [colors.primary, colors.secondary],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(AppSpace.radius),
+        boxShadow: [
+          BoxShadow(
+            color: colors.primary.withValues(alpha: dark ? 0.22 : 0.24),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.lg,
+        vertical: 14,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(
+              Icons.notifications_active_outlined,
+              color: Colors.white,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: AppSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'stay_informed'.tr(),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'school_updates'.tr(),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: Colors.white.withValues(alpha: 0.86),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpace.sm),
+          Semantics(
+            label: 'unread_count'.tr(
+              args: [_number(context, view.unreadCount)],
+            ),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              transitionBuilder: (child, anim) =>
+                  ScaleTransition(scale: anim, child: child),
+              child: Container(
+                key: ValueKey(countText),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  countText,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: const Color(0xFF087E9A),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterBar extends StatelessWidget {
+  const _FilterBar({
+    required this.selected,
+    required this.unreadCount,
+    required this.onSelect,
+  });
+
+  final NoticeFilter selected;
+  final int? unreadCount;
+  final ValueChanged<NoticeFilter> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final filter in NoticeFilter.values) ...[
+            Builder(
+              builder: (context) {
+                final isSelected = selected == filter;
+                final showUnreadBadge =
+                    filter == NoticeFilter.unread &&
+                    unreadCount != null &&
+                    unreadCount! > 0;
+                return Padding(
+                  padding: const EdgeInsets.only(right: AppSpace.sm),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(999),
+                      onTap: () => onSelect(filter),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected ? colors.primary : colors.surface,
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                            color: isSelected
+                                ? colors.primary
+                                : colors.outlineVariant,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'filter_${filter.name}'.tr(),
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: isSelected
+                                    ? colors.onPrimary
+                                    : colors.onSurface,
+                                fontWeight: isSelected
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
+                              ),
+                            ),
+                            if (showUnreadBadge) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 1,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? colors.onPrimary.withValues(alpha: 0.22)
+                                      : colors.primaryContainer,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  _number(context, unreadCount!),
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: isSelected
+                                        ? colors.onPrimary
+                                        : colors.onPrimaryContainer,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -275,6 +451,7 @@ class _NoticeCard extends StatelessWidget {
     required this.busy,
     required this.onTap,
   });
+
   final Notice notice;
   final bool expanded, busy;
   final VoidCallback onTap;
@@ -283,6 +460,7 @@ class _NoticeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final c = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
     final bn = context.locale.languageCode == 'bn';
     final unread = !notice.isRead;
     final time = notice.publishedAt.split(':');
@@ -299,125 +477,249 @@ class _NoticeCard extends StatelessWidget {
         : notice.publishedAt;
     final category = 'filter_${notice.category}'.tr();
     final title = bn ? notice.titleBn : notice.titleEn;
-    return Material(
-      color: unread
-          ? c.surface
-          : Color.alphaBlend(
-              c.outlineVariant.withValues(alpha: .13),
-              c.surface,
-            ),
-      shape: RoundedRectangleBorder(
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      decoration: BoxDecoration(
+        color: unread ? c.surface : c.surfaceContainerLow,
         borderRadius: BorderRadius.circular(AppSpace.radius),
-        side: BorderSide(
-          color: unread ? c.primary.withValues(alpha: .4) : c.outlineVariant,
+        border: Border.all(
+          color: unread
+              ? c.primary.withValues(alpha: expanded ? 0.65 : 0.35)
+              : c.outlineVariant,
+          width: unread ? 1.2 : 1,
         ),
+        boxShadow: unread
+            ? [
+                BoxShadow(
+                  color: c.primary.withValues(alpha: dark ? 0.10 : 0.08),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ]
+            : null,
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: busy ? null : onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpace.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: AppSpace.iconTile,
-                    height: AppSpace.iconTile,
-                    decoration: BoxDecoration(
-                      color: unread
-                          ? c.primaryContainer
-                          : c.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(AppSpace.md),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: busy ? null : onTap,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (unread) Container(width: 4, color: c.primary),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      unread ? 14 : AppSpace.lg,
+                      AppSpace.lg,
+                      AppSpace.lg,
+                      AppSpace.lg,
                     ),
-                    child: Icon(switch (notice.category) {
-                      'classes' => Icons.video_library_outlined,
-                      'exams' => Icons.assignment_outlined,
-                      _ => Icons.campaign_outlined,
-                    }, color: unread ? c.primary : c.onSurfaceVariant),
-                  ),
-                  const SizedBox(width: AppSpace.md),
-                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: unread
-                                ? FontWeight.w800
-                                : FontWeight.w500,
-                            color: unread ? c.onSurface : c.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpace.xs),
-                        Text(
-                          '$formattedTime · $category',
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: c.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpace.sm),
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(
-                              unread
-                                  ? Icons.fiber_new_rounded
-                                  : Icons.done_all_rounded,
-                              size: 17,
-                              color: unread ? c.primary : c.onSurfaceVariant,
-                            ),
-                            const SizedBox(width: AppSpace.xs),
-                            Flexible(
-                              child: Text(
-                                (unread ? 'new' : 'read').tr(),
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: unread
-                                      ? c.primary
-                                      : c.onSurfaceVariant,
-                                  fontWeight: unread
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
+                            Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                Container(
+                                  width: AppSpace.iconTile,
+                                  height: AppSpace.iconTile,
+                                  decoration: BoxDecoration(
+                                    color: unread
+                                        ? c.primaryContainer
+                                        : c.surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Icon(
+                                    switch (notice.category) {
+                                      'classes' => Icons.video_library_rounded,
+                                      'exams' => Icons.assignment_rounded,
+                                      _ => Icons.campaign_rounded,
+                                    },
+                                    color: unread
+                                        ? c.primary
+                                        : c.onSurfaceVariant,
+                                    size: 22,
+                                  ),
                                 ),
+                                if (unread)
+                                  Positioned(
+                                    top: -3,
+                                    right: -3,
+                                    child: Container(
+                                      width: 11,
+                                      height: 11,
+                                      decoration: BoxDecoration(
+                                        color: c.primary,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: c.surface,
+                                          width: 2,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(width: AppSpace.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          title,
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(
+                                                fontWeight: unread
+                                                    ? FontWeight.w800
+                                                    : FontWeight.w500,
+                                                color: unread
+                                                    ? c.onSurface
+                                                    : c.onSurfaceVariant,
+                                                height: 1.25,
+                                              ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: AppSpace.sm),
+                                      AnimatedRotation(
+                                        turns: expanded ? 0.5 : 0,
+                                        duration: const Duration(
+                                          milliseconds: 200,
+                                        ),
+                                        child: Icon(
+                                          Icons.keyboard_arrow_down_rounded,
+                                          color: unread
+                                              ? c.primary
+                                              : c.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 6,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    children: [
+                                      Text(
+                                        formattedTime,
+                                        style: theme.textTheme.bodySmall
+                                            ?.copyWith(
+                                              color: c.onSurfaceVariant,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      ),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: unread
+                                              ? c.surfaceContainerHighest
+                                              : c.surfaceContainerHighest
+                                                    .withValues(alpha: 0.6),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          category,
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: c.onSurfaceVariant,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                        ),
+                                      ),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: unread
+                                              ? c.primaryContainer
+                                              : Colors.transparent,
+                                          borderRadius: BorderRadius.circular(
+                                            999,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              unread
+                                                  ? Icons.fiber_new_rounded
+                                                  : Icons.done_all_rounded,
+                                              size: 14,
+                                              color: unread
+                                                  ? c.onPrimaryContainer
+                                                  : c.onSurfaceVariant,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              (unread ? 'new' : 'read').tr(),
+                                              style: theme.textTheme.labelSmall
+                                                  ?.copyWith(
+                                                    color: unread
+                                                        ? c.onPrimaryContainer
+                                                        : c.onSurfaceVariant,
+                                                    fontWeight: unread
+                                                        ? FontWeight.w700
+                                                        : FontWeight.w500,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: expanded
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: AppSpace.md),
+                                    Divider(height: 1, color: c.outlineVariant),
+                                    const SizedBox(height: AppSpace.md),
+                                    Text(
+                                      bn ? notice.bodyBn : notice.bodyEn,
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            color: c.onSurface,
+                                            height: 1.55,
+                                          ),
+                                    ),
+                                  ],
+                                )
+                              : const SizedBox(width: double.infinity),
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: AppSpace.xs),
-                  Icon(
-                    expanded
-                        ? Icons.expand_less_rounded
-                        : Icons.expand_more_rounded,
-                    color: c.onSurfaceVariant,
-                  ),
-                ],
-              ),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 220),
-                alignment: Alignment.topCenter,
-                child: expanded
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const SizedBox(height: AppSpace.md),
-                          Divider(color: c.outlineVariant),
-                          const SizedBox(height: AppSpace.sm),
-                          Text(
-                            bn ? notice.bodyBn : notice.bodyEn,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.5,
-                            ),
-                          ),
-                        ],
-                      )
-                    : const SizedBox(width: double.infinity),
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -425,45 +727,91 @@ class _NoticeCard extends StatelessWidget {
   }
 }
 
-class _SkeletonCard extends StatelessWidget {
-  const _SkeletonCard();
+class _SkeletonCard extends StatefulWidget {
+  const _SkeletonCard({required this.index});
+  final int index;
+
+  @override
+  State<_SkeletonCard> createState() => _SkeletonCardState();
+}
+
+class _SkeletonCardState extends State<_SkeletonCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
-    Widget block(double width, double height) => Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: c.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(AppSpace.sm),
-      ),
-    );
-    return Semantics(
-      label: 'loading'.tr(),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: AppSpace.md),
-        padding: const EdgeInsets.all(AppSpace.lg),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(AppSpace.radius),
-        ),
-        child: Row(
-          children: [
-            block(AppSpace.iconTile, AppSpace.iconTile),
-            const SizedBox(width: AppSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  block(double.infinity, 14),
-                  const SizedBox(height: AppSpace.sm),
-                  block(130, 10),
-                  const SizedBox(height: AppSpace.sm),
-                  block(56, 10),
-                ],
+    return FadeTransition(
+      opacity: Tween<double>(
+        begin: 0.45,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
+      child: Semantics(
+        label: 'loading'.tr(),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: AppSpace.md),
+          padding: const EdgeInsets.all(AppSpace.lg),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(AppSpace.radius),
+            border: Border.all(color: c.outlineVariant),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: AppSpace.iconTile,
+                height: AppSpace.iconTile,
+                decoration: BoxDecoration(
+                  color: c.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-            ),
-          ],
+              const SizedBox(width: AppSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      height: 14,
+                      decoration: BoxDecoration(
+                        color: c.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(AppSpace.sm),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpace.sm),
+                    Container(
+                      width: widget.index.isEven ? 160 : 120,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: c.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(AppSpace.sm),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpace.sm),
+                    Container(
+                      width: 72,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: c.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -487,6 +835,9 @@ class _EmptyPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final c = theme.colorScheme;
+    final bg = error ? c.errorContainer : c.primaryContainer;
+    final fg = error ? c.error : c.primary;
+
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -497,15 +848,16 @@ class _EmptyPanel extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CircleAvatar(
-                  radius: 40,
-                  backgroundColor: error
-                      ? c.errorContainer
-                      : c.primaryContainer,
-                  child: Icon(
-                    icon,
-                    size: 36,
-                    color: error ? c.error : c.primary,
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: bg.withValues(alpha: 0.45),
+                    shape: BoxShape.circle,
+                  ),
+                  child: CircleAvatar(
+                    radius: 38,
+                    backgroundColor: bg,
+                    child: Icon(icon, size: 34, color: fg),
                   ),
                 ),
                 const SizedBox(height: AppSpace.lg),
@@ -522,14 +874,27 @@ class _EmptyPanel extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: c.onSurfaceVariant,
+                    height: 1.45,
                   ),
                 ),
                 if (onRetry != null) ...[
                   const SizedBox(height: AppSpace.lg),
                   FilledButton.icon(
                     onPressed: onRetry,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    ),
                     icon: const Icon(Icons.refresh_rounded),
-                    label: Text('retry'.tr()),
+                    label: Text(
+                      'retry'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   ),
                 ],
               ],
@@ -550,7 +915,7 @@ class _DebugMenu extends ConsumerWidget {
     final controller = ref.read(noticeControllerProvider.notifier);
     return PopupMenuButton<String>(
       tooltip: 'debug'.tr(),
-      icon: const Icon(Icons.bug_report_outlined),
+      icon: const Icon(Icons.bug_report_outlined, size: 21),
       enabled: !view.loading && !view.saving,
       onSelected: (value) {
         switch (value) {
