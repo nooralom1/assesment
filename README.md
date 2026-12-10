@@ -15,10 +15,7 @@ flutter test
 flutter run
 ```
 
-Windows PowerShell: `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`, then `flutter run`.
-Linux/macOS: `./scripts/setup.sh`, then `flutter run`.
-
-Canonical `.freezed.dart` and `.g.dart` companions have been generated via `build_runner`, `dart format lib test` is clean, `flutter analyze` passes with 0 issues, and all unit/widget tests in `flutter test` pass. On Windows, `RUN_APP.bat` attempts dependency installation and launch; `VERIFY_PROJECT.bat` runs code generation, formatting, analysis and tests.
+Canonical `.freezed.dart` and `.g.dart` companions have been generated via `build_runner`, `dart format lib test` is clean, `flutter analyze` passes with 0 issues, and all unit/widget tests in `flutter test` pass.
 
 ## What is implemented in source
 
